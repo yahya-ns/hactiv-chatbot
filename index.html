@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether - Personal Productivity AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app-container" class="app-layout">
+        <!-- Sidebar: Navigation & Controls -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">Aether</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="btn-chat" aria-label="Open Chat">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-label">Assistant Chat</span>
+                </button>
+                <button class="nav-item" id="btn-tasks" aria-label="Open Task Manager">
+                    <span class="nav-icon">✓</span>
+                    <span class="nav-label">Task Planner</span>
+                    <span class="badge" id="task-badge" style="display: none;">0</span>
+                </button>
+                <button class="nav-item" id="btn-notes" aria-label="Open Notes">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-label">Scratchpad</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="model-selector-wrapper">
+                    <label for="model-select">Active Model</label>
+                    <select id="model-select" class="model-select">
+                        <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+                        <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro (Preview)</option>
+                        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+                    </select>
+                </div>
+                <button class="settings-btn" id="btn-settings" aria-label="API Settings">
+                    <span class="nav-icon">⚙</span>
+                    <span class="nav-label">API Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Chat View -->
+            <section id="view-chat" class="workspace-view active">
+                <header class="view-header">
+                    <div class="header-title-area">
+                        <h1>Productivity Assistant</h1>
+                        <p class="header-subtitle">Collaborate with Gemini to organize, plan, and execute your day.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-btn secondary-btn" id="btn-clear-chat" title="Clear Chat History">
+                            <span>Clear Conversation</span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages-container">
+                        <!-- Welcome message will be dynamically injected here safely -->
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="quick-prompts" id="quick-prompts-container">
+                            <!-- Quick Prompts dynamic loading -->
+                        </div>
+                        <div class="input-box-wrapper">
+                            <textarea id="chat-textarea" placeholder="Ask Aether to break down a project, draft an email, or plan your day..." rows="1"></textarea>
+                            <button id="btn-send-message" class="send-btn" aria-label="Send Message" disabled>
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks View -->
+            <section id="view-tasks" class="workspace-view">
+                <header class="view-header">
+                    <div class="header-title-area">
+                        <h1>Task Planner</h1>
+                        <p class="header-subtitle">Keep track of your actions. Ask the assistant to populate tasks directly.</p>
+                    </div>
+                </header>
+                <div class="task-workspace">
+                    <div class="task-input-section card">
+                        <h3>Add New Task</h3>
+                        <form id="task-form" class="task-form">
+                            <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                            <select id="task-priority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                            <button type="submit" class="primary-btn">Add Task</button>
+                        </form>
+                    </div>
+                    <div class="task-list-section card">
+                        <div class="task-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        <div id="tasks-container" class="tasks-list">
+                            <!-- Tasks safely injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scratchpad View -->
+            <section id="view-notes" class="workspace-view">
+                <header class="view-header">
+                    <div class="header-title-area">
+                        <h1>Productivity Scratchpad</h1>
+                        <p class="header-subtitle">Jot down rapid thoughts, copy code snippets, or draft documents.</p>
+                    </div>
+                    <div class="header-actions">
+                        <span class="save-status" id="notes-save-status">Saved</span>
+                    </div>
+                </header>
+                <div class="scratchpad-container card">
+                    <textarea id="notes-textarea" placeholder="Start typing your notes here... They are automatically saved."></textarea>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API Key Modal Overlay -->
+    <div class="modal-overlay" id="api-modal">
+        <div class="modal-card">
+            <div class="modal-icon">✦</div>
+            <h2>Welcome to Aether</h2>
+            <p>Aether is a secure, frontend-only productivity chat companion. To get started, please enter your <strong>Google AI Studio API Key</strong>.</p>
+            <p class="warning-text">Your API key is stored directly in memory (and temporarily in session storage if chosen). It is never sent to any server other than the Google Gemini API endpoint.</p>
+            
+            <form id="api-key-form" class="modal-form">
+                <div class="input-group">
+                    <label for="api-key-input">Gemini API Key</label>
+                    <input type="password" id="api-key-input" placeholder="AIzaSy..." required autocomplete="off">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember-key-checkbox">
+                    <label for="remember-key-checkbox">Remember API key for this session</label>
+                </div>
+                <button type="submit" class="primary-btn full-width">Initialize Assistant</button>
+            </form>
+            <div class="modal-footer">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a free Gemini API Key from Google AI Studio</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
