@@ -19,11 +19,11 @@ Aether is a premium, client-side-only productivity chat companion integrated dir
 
 ### 1. Initialization Dialog
 Upon loading the app for the first time, users are prompted to insert their Google AI Studio API key. The key is stored safely in temporary session memory.
-![Aether Welcome Dialog](screenshots/welcome_dialog.png)
+![Aether Welcome Dialog](screenshots/welcome_dialog.jpeg)
 
 ### 2. Assistant Chat View
 Chat interface with pre-built quick prompt templates, real-time message streams, and selectable Gemini models.
-![Aether Assistant Chat](screenshots/chat_view.png)
+![Aether Assistant Chat](screenshots/chat_view.jpeg)
 
 ### 3. Task Planner View
 A task planning area allowing users to add, filter, check off, and delete daily priorities.
